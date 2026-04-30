@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="id" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I KADEK DWI ANDIKA — Personal Portfolio</title>
+  <meta name="description" content="Portfolio pribadi I KADEK DWI ANDIKA — Crafting clean digital experiences. Web Developer & Designer." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            manrope: ['Manrope', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts: Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <!-- EmailJS SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Manrope', sans-serif; color: #18181b; background: #ffffff; }
+
+    /* Typing cursor */
+    .typing-cursor {
+      display: inline-block;
+      width: 3px;
+      height: 1em;
+      background-color: #18181b;
+      margin-left: 4px;
+      animation: blink 0.7s steps(1) infinite;
+      vertical-align: text-bottom;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Floating label */
+    .form-group { position: relative; }
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid #d4d4d8;
+      padding: 1.25rem 0 0.5rem 0;
+      font-size: 1rem;
+      font-family: 'Manrope', sans-serif;
+      background: transparent;
+      outline: none;
+      transition: border-color 0.3s ease;
+      color: #18181b;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-bottom-color: #18181b;
+    }
+    .form-group label {
+      position: absolute;
+      left: 0;
+      top: 1.25rem;
+      font-size: 1rem;
+      color: #a1a1aa;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .form-group input:focus ~ label,
+    .form-group input:not(:placeholder-shown) ~ label,
+    .form-group textarea:focus ~ label,
+    .form-group textarea:not(:placeholder-shown) ~ label {
+      top: 0;
+      font-size: 0.7rem;
+      color: #71717a;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .form-group textarea { resize: vertical; min-height: 80px; }
+
+    /* Photo hover effect */
+    .photo-wrapper img {
+      filter: grayscale(100%);
+      transition: filter 0.7s ease, transform 0.7s ease;
+    }
+    .photo-wrapper:hover img {
+      filter: grayscale(0%);
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    /* Project card hover */
+    .project-card img {
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .project-card:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Navbar transition */
+    .navbar-shadow {
+      box-shadow: 0 1px 12px rgba(0,0,0,0.06);
+    }
+
+    /* Smooth transitions */
+    .transition-custom {
+      transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .mobile-menu.open {
+      max-height: 300px;
+    }
+
+    /* Button hover effects */
+    .btn-primary {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .btn-primary::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0;
+      background: #3f3f46;
+      transition: height 0.3s ease;
+      z-index: 0;
+    }
+    .btn-primary:hover::after {
+      height: 100%;
+    }
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-outline {
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: #18181b;
+      color: #ffffff;
+    }
+
+    /* Project Slideshow */
+    .work-slideshow {
+      position: relative;
+      overflow: hidden;
+    }
+    .work-slide-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .work-slide-item {
+      min-width: 100%;
+      flex-shrink: 0;
+      padding: 0 4px;
+    }
+    .work-slide-item > a {
+      max-width: 720px;
+      margin: 0 auto;
+      display: block;
+    }
+    @media (min-width: 768px) {
+      .work-slide-item {
+        min-width: 100%;
+        padding: 0 16px;
+      }
+    }
+    .work-nav-btn {
+      position: absolute;
+      top: 40%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(8px);
+      border-radius: 50%;
+      border: 1px solid #e4e4e7;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    .work-nav-btn:hover {
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .work-nav-btn.prev { left: 8px; }
+    .work-nav-btn.next { right: 8px; }
+    .work-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d4d4d8;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .work-dot.active {
+      background: #18181b;
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="font-manrope antialiased">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-zinc-100 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand -->
+        <a href="#" class="text-base font-bold tracking-[0.2em] text-zinc-900 uppercase">I KADEK DWI ANDIKA</a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#work" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300">Work</a>
+          <a href="#about" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300">About</a>
+          <a href="#skills" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300">Skills</a>
+          <a href="#contact" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300">Contact</a>
+        </div>
+
+        <!-- Mobile Hamburger -->
+        <button id="hamburger" class="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5 group" aria-label="Menu">
+          <span class="block w-6 h-[1.5px] bg-zinc-900 transition-all duration-300 origin-center" id="bar1"></span>
+          <span class="block w-6 h-[1.5px] bg-zinc-900 transition-all duration-300" id="bar2"></span>
+          <span class="block w-4 h-[1.5px] bg-zinc-900 transition-all duration-300 origin-center ml-auto" id="bar3"></span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="mobile-menu md:hidden">
+        <div class="py-4 flex flex-col gap-4 border-t border-zinc-100">
+          <a href="#work" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300 mobile-link">Work</a>
+          <a href="#about" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300 mobile-link">About</a>
+          <a href="#skills" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300 mobile-link">Skills</a>
+          <a href="#contact" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300 mobile-link">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO SECTION ============ -->
+  <section id="hero" class="min-h-screen flex items-center pt-20">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Left: Text -->
+        <div class="order-2 lg:order-1">
+          <h1 class="text-[2.5rem] sm:text-[3.5rem] lg:text-[4.5rem] font-bold leading-[1.05] tracking-[-0.04em] text-zinc-900 mb-6">
+            <span id="typing-text"></span><span class="typing-cursor"></span>
+          </h1>
+          <p class="text-lg sm:text-xl text-zinc-500 max-w-lg mb-10 leading-relaxed">
+            Seorang Web Developer & Designer yang berfokus pada keindahan visual, responsivitas, dan pengalaman pengguna yang bermakna.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#work" class="btn-primary inline-flex items-center gap-2 bg-zinc-900 text-white px-7 py-3.5 rounded-full text-sm font-semibold tracking-wide uppercase">
+              <span class="flex items-center gap-2">
+                Lihat Project
+                <span class="material-symbols-outlined text-[18px]">arrow_downward</span>
+              </span>
+            </a>
+            <a href="Cv_I Kadek Dwi Andika.pdf" download class="btn-outline inline-flex items-center gap-2 border border-zinc-900 text-zinc-900 px-7 py-3.5 rounded-full text-sm font-semibold tracking-wide uppercase">
+              Download CV
+              <span class="material-symbols-outlined text-[18px]">download</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Photo -->
+        <div class="order-1 lg:order-2 flex justify-center lg:justify-end">
+          <div class="photo-wrapper relative">
+            <div class="w-72 h-80 sm:w-80 sm:h-[22rem] lg:w-[22rem] lg:h-[28rem] rounded-2xl overflow-hidden border border-zinc-200 rotate-3 transition-all duration-700 hover:rotate-0">
+              <img
+                src="assets/pp_porto.jpeg"
+                alt="Foto Profil I Kadek Dwi Andika"
+                class="w-full h-full object-cover rotate-[-3deg] scale-110"
+              />
+            </div>
+            <!-- Decorative -->
+            <div class="absolute -bottom-4 -left-4 w-20 h-20 border border-zinc-200 rounded-xl -z-10"></div>
+            <div class="absolute -top-4 -right-4 w-16 h-16 bg-zinc-100 rounded-xl -z-10"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT / EXPERTISE ============ -->
+  <section id="about" class="py-24 lg:py-32 bg-zinc-50 border-y border-zinc-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 reveal">
+        <!-- Left: Narasi -->
+        <div>
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-400 mb-4">About Me</p>
+          <h2 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 mb-6 leading-tight">
+            Membangun pengalaman digital yang bermakna dan estetis.
+          </h2>
+          <div class="space-y-4 text-zinc-500 leading-relaxed">
+            <p>
+              Saya adalah seorang developer dan designer yang percaya bahwa setiap pixel dan setiap baris kode memiliki tujuan. Dengan perhatian mendalam pada detail dan keindahan, saya menciptakan produk digital yang tidak hanya berfungsi tetapi juga menginspirasi.
+            </p>
+            <p>
+              Berpengalaman dalam membangun website modern, aplikasi web interaktif, dan antarmuka pengguna yang intuitif. Selalu mengejar keseimbangan antara estetika dan performa.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Skills -->
+        <div id="skills">
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-400 mb-4">Expertise</p>
+          <h3 class="text-2xl font-bold tracking-tight text-zinc-900 mb-8">Skills & Tools</h3>
+          <div class="flex flex-wrap gap-3">
+            <span class="px-5 py-2.5 bg-zinc-100 border border-zinc-200 rounded-full text-sm font-medium text-zinc-700">HTML</span>
+            <span class="px-5 py-2.5 bg-zinc-100 border border-zinc-200 rounded-full text-sm font-medium text-zinc-700">CSS</span>
+            <span class="px-5 py-2.5 bg-zinc-100 border border-zinc-200 rounded-full text-sm font-medium text-zinc-700">JavaScript</span>
+            <span class="px-5 py-2.5 bg-zinc-100 border border-zinc-200 rounded-full text-sm font-medium text-zinc-700">Tailwind CSS</span>
+            <span class="px-5 py-2.5 bg-zinc-100 border border-zinc-200 rounded-full text-sm font-medium text-zinc-700">PHP</span>
+            <span class="px-5 py-2.5 bg-zinc-100 border border-zinc-200 rounded-full text-sm font-medium text-zinc-700">Laravel</span>
+            <span class="px-5 py-2.5 bg-zinc-100 border border-zinc-200 rounded-full text-sm font-medium text-zinc-700">MySQL</span>
+            <span class="px-5 py-2.5 bg-zinc-100 border border-zinc-200 rounded-full text-sm font-medium text-zinc-700">Figma</span>
+            <span class="px-5 py-2.5 bg-zinc-100 border border-zinc-200 rounded-full text-sm font-medium text-zinc-700">Git</span>
+            <span class="px-5 py-2.5 bg-zinc-100 border border-zinc-200 rounded-full text-sm font-medium text-zinc-700">Responsive Design</span>
+            <span class="px-5 py-2.5 bg-zinc-100 border border-zinc-200 rounded-full text-sm font-medium text-zinc-700">UI/UX Design</span>
+            <span class="px-5 py-2.5 bg-zinc-100 border border-zinc-200 rounded-full text-sm font-medium text-zinc-700">Fotography</span>
+            <span class="px-5 py-2.5 bg-zinc-100 border border-zinc-200 rounded-full text-sm font-medium text-zinc-700">Junior Barista</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SELECTED WORKS ============ -->
+  <section id="work" class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-end justify-between mb-16 reveal">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-400 mb-4">Portfolio</p>
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-900">Selected Works</h2>
+        </div>
+        <div class="flex items-center gap-1 text-sm text-zinc-400">
+          <span id="workSlideCounter" class="font-semibold text-zinc-900">01</span>
+          <span>/</span>
+          <span id="workSlideTotal">04</span>
+        </div>
+      </div>
+
+      <div class="work-slideshow reveal" id="workSlideshow">
+        <div class="work-slide-track" id="workSlideTrack">
+
+          <!-- Project Card 1 -->
+          <div class="work-slide-item">
+            <a href="project-detail.html?id=1" class="project-card group block">
+              <div class="overflow-hidden rounded-xl border border-zinc-200 mb-5 shadow-lg">
+                <div class="aspect-[16/9]">
+                  <img src="assets/project_1/PERPUSTAKAANDIGITAL.png" alt="Perpustakaan Digital" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400 mb-1.5">Web Development</p>
+                  <h3 class="text-xl font-bold text-zinc-900 group-hover:text-zinc-600 transition-colors duration-300">PERPUSTAKAAN DIGITAL</h3>
+                </div>
+                <span class="material-symbols-outlined text-zinc-400 group-hover:text-zinc-900 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 mt-1">arrow_outward</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Project Card 2 -->
+          <div class="work-slide-item">
+            <a href="project-detail.html?id=2" class="project-card group block">
+              <div class="overflow-hidden rounded-xl border border-zinc-200 mb-5 shadow-lg">
+                <div class="aspect-[16/9]">
+                  <img src="assets/project_2/home_form.png" alt="Buku Tamu" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400 mb-1.5">Web Development</p>
+                  <h3 class="text-xl font-bold text-zinc-900 group-hover:text-zinc-600 transition-colors duration-300">BUKU TAMU</h3>
+                </div>
+                <span class="material-symbols-outlined text-zinc-400 group-hover:text-zinc-900 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 mt-1">arrow_outward</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Project Card 3 -->
+          <div class="work-slide-item">
+            <a href="project-detail.html?id=3" class="project-card group block">
+              <div class="overflow-hidden rounded-xl border border-zinc-200 mb-5 shadow-lg">
+                  <img src="assets/project_3/dashboard.png" alt="Kasir Warung App" class="w-full h-auto block" />
+              </div>
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400 mb-1.5">Cashier Website</p>
+                  <h3 class="text-xl font-bold text-zinc-900 group-hover:text-zinc-600 transition-colors duration-300">Kasir Warung App</h3>
+                </div>
+                <span class="material-symbols-outlined text-zinc-400 group-hover:text-zinc-900 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 mt-1">arrow_outward</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Project Card 4 -->
+          <div class="work-slide-item">
+            <a href="project-detail.html?id=4" class="project-card group block">
+              <div class="overflow-hidden rounded-xl border border-zinc-200 mb-5 shadow-lg max-w-sm mx-auto">
+                <div class="aspect-[3/4]">
+                  <img src="assets/project_4/pantulan_matahari.jpg" alt="Photography Portfolio" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400 mb-1.5">Novice Photographer</p>
+                  <h3 class="text-xl font-bold text-zinc-900 group-hover:text-zinc-600 transition-colors duration-300">FOTOGRAPHY</h3>
+                </div>
+                <span class="material-symbols-outlined text-zinc-400 group-hover:text-zinc-900 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 mt-1">arrow_outward</span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Project Card 5 -->
+          <div class="work-slide-item">
+            <a href="project-detail.html?id=5" class="project-card group block">
+              <div class="overflow-hidden rounded-xl border border-zinc-200 mb-5 shadow-lg max-w-sm mx-auto">
+                <div class="aspect-[3/4]">
+                  <img src="assets/project_5/coffe_latte.jpg" alt="Junior Barista" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <div class="flex items-start justify-between">
+                <div>
+                  <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400 mb-1.5">Barista Experience</p>
+                  <h3 class="text-xl font-bold text-zinc-900 group-hover:text-zinc-600 transition-colors duration-300">JUNIOR BARISTA</h3>
+                </div>
+                <span class="material-symbols-outlined text-zinc-400 group-hover:text-zinc-900 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300 mt-1">arrow_outward</span>
+              </div>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Nav Buttons -->
+        <button class="work-nav-btn prev" id="workPrev" aria-label="Previous project">
+          <span class="material-symbols-outlined text-zinc-700">chevron_left</span>
+        </button>
+        <button class="work-nav-btn next" id="workNext" aria-label="Next project">
+          <span class="material-symbols-outlined text-zinc-700">chevron_right</span>
+        </button>
+      </div>
+
+      <!-- Dots -->
+      <div class="flex items-center justify-center gap-2 mt-8 reveal" id="workDots"></div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT SECTION ============ -->
+  <section id="contact" class="py-24 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="bg-zinc-50 border border-zinc-200 rounded-2xl p-8 sm:p-12 lg:p-16 reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <!-- Left: Info -->
+          <div>
+            <p class="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-400 mb-4">Contact</p>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-900 mb-6 leading-tight">
+              Let's work<br>together.
+            </h2>
+            <p class="text-zinc-500 leading-relaxed mb-8 max-w-md">
+              Punya project menarik atau ingin berkolaborasi? Jangan ragu untuk menghubungi saya. Saya selalu terbuka untuk peluang baru.
+            </p>
+            <div class="space-y-4">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-zinc-400 text-xl">mail</span>
+                <a href="mailto:andikaadwi808@gmail.com" class="text-zinc-700 hover:text-zinc-900 transition-colors duration-300">andikaadwi808@gmail.com</a>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-zinc-400 text-xl">location_on</span>
+                <span class="text-zinc-700">Gianyar, Bali, Indonesia</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Form -->
+          <form id="contactForm" class="space-y-8">
+            <div class="form-group">
+              <input type="text" id="inputName" name="from_name" placeholder=" " required />
+              <label for="inputName">Nama Lengkap</label>
+            </div>
+            <div class="form-group">
+              <input type="email" id="inputEmail" name="from_email" placeholder=" " required />
+              <label for="inputEmail">Email</label>
+            </div>
+            <div class="form-group">
+              <textarea id="inputMessage" name="message" rows="3" placeholder=" " required></textarea>
+              <label for="inputMessage">Pesan</label>
+            </div>
+            <button type="submit" id="submitBtn" class="btn-primary bg-zinc-900 text-white px-8 py-3.5 rounded-full text-sm font-semibold tracking-[0.1em] uppercase w-full sm:w-auto">
+              <span class="flex items-center justify-center gap-2">
+                <span id="btnText">Kirim Pesan</span>
+                <span class="material-symbols-outlined text-[18px]" id="btnIcon">send</span>
+              </span>
+            </button>
+            <p id="formStatus" class="text-sm mt-3 hidden"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-zinc-100 py-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="#" class="text-xs font-bold tracking-[0.2em] text-zinc-900 uppercase">I KADEK DWI ANDIKA</a>
+        <p class="text-xs text-zinc-400 tracking-wide">&copy; 2026 All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="https://github.com/dwiandikaa128" target="_blank" rel="noopener" class="text-xs font-medium tracking-[0.1em] uppercase text-zinc-400 hover:text-zinc-900 transition-colors duration-300">GitHub</a>
+          <a href="https://www.linkedin.com/in/dwi-andika" target="_blank" rel="noopener" class="text-xs font-medium tracking-[0.1em] uppercase text-zinc-400 hover:text-zinc-900 transition-colors duration-300">LinkedIn</a>
+          <a href="https://www.instagram.com/dwiandkax_?igsh=eXFrOTIwZmxtZ2tl" target="_blank" rel="noopener" class="text-xs font-medium tracking-[0.1em] uppercase text-zinc-400 hover:text-zinc-900 transition-colors duration-300">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    // === TYPING ANIMATION ===
+    const typingElement = document.getElementById('typing-text');
+    const phrases = [
+      'Crafting clean digital experiences.',
+      'Building modern web solutions.',
+      'Designing with purpose.',
+      'Pixel-perfect development.'
+    ];
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    let typingSpeed = 80;
+
+    function typeEffect() {
+      const currentPhrase = phrases[phraseIndex];
+
+      if (isDeleting) {
+        typingElement.textContent = currentPhrase.substring(0, charIndex - 1);
+        charIndex--;
+        typingSpeed = 40;
+      } else {
+        typingElement.textContent = currentPhrase.substring(0, charIndex + 1);
+        charIndex++;
+        typingSpeed = 80;
+      }
+
+      if (!isDeleting && charIndex === currentPhrase.length) {
+        typingSpeed = 2000; // pause at end
+        isDeleting = true;
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        typingSpeed = 500; // pause before next phrase
+      }
+
+      setTimeout(typeEffect, typingSpeed);
+    }
+
+    typeEffect();
+
+    // === HAMBURGER MENU ===
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    let menuOpen = false;
+
+    hamburger.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open');
+
+      if (menuOpen) {
+        bar1.style.transform = 'rotate(45deg) translate(3px, 3px)';
+        bar2.style.opacity = '0';
+        bar3.style.transform = 'rotate(-45deg) translate(3px, -3px)';
+        bar3.style.width = '1.5rem';
+      } else {
+        bar1.style.transform = 'none';
+        bar2.style.opacity = '1';
+        bar3.style.transform = 'none';
+        bar3.style.width = '1rem';
+      }
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menuOpen = false;
+        mobileMenu.classList.remove('open');
+        bar1.style.transform = 'none';
+        bar2.style.opacity = '1';
+        bar3.style.transform = 'none';
+        bar3.style.width = '1rem';
+      });
+    });
+
+    // === NAVBAR SHADOW ON SCROLL ===
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('navbar-shadow');
+      } else {
+        navbar.classList.remove('navbar-shadow');
+      }
+    });
+
+    // === SMOOTH SCROLL ===
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        e.preventDefault();
+        const target = document.querySelector(targetId);
+        if (target) {
+          const offset = 80;
+          const pos = target.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top: pos, behavior: 'smooth' });
+        }
+      });
+    });
+
+    // === SCROLL REVEAL ===
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // === WORK SLIDESHOW ===
+    (function() {
+      const track = document.getElementById('workSlideTrack');
+      const slides = document.querySelectorAll('.work-slide-item');
+      const totalSlides = slides.length;
+      const counter = document.getElementById('workSlideCounter');
+      const totalEl = document.getElementById('workSlideTotal');
+      const dotsContainer = document.getElementById('workDots');
+      const slideshow = document.getElementById('workSlideshow');
+      let currentIndex = 0;
+      let autoPlayTimer;
+
+      function getStep() {
+        return 1;
+      }
+
+      function getMaxIndex() {
+        return Math.max(0, totalSlides - getStep());
+      }
+
+      function buildDots() {
+        dotsContainer.innerHTML = '';
+        const maxIdx = getMaxIndex();
+        const numDots = maxIdx + 1;
+        for (let i = 0; i < numDots; i++) {
+          const dot = document.createElement('button');
+          dot.className = `work-dot ${i === currentIndex ? 'active' : ''}`;
+          dot.setAttribute('aria-label', `Slide group ${i + 1}`);
+          dot.addEventListener('click', () => goTo(i));
+          dotsContainer.appendChild(dot);
+        }
+      }
+
+      function update() {
+        const step = getStep();
+        const pct = (100 / step) * currentIndex;
+        track.style.transform = `translateX(-${pct}%)`;
+        counter.textContent = String(currentIndex + 1).padStart(2, '0');
+        totalEl.textContent = String(getMaxIndex() + 1).padStart(2, '0');
+
+        const dots = dotsContainer.querySelectorAll('.work-dot');
+        dots.forEach((d, i) => d.classList.toggle('active', i === currentIndex));
+      }
+
+      function goTo(idx) {
+        currentIndex = Math.max(0, Math.min(idx, getMaxIndex()));
+        update();
+        resetAuto();
+      }
+
+      function next() {
+        goTo(currentIndex >= getMaxIndex() ? 0 : currentIndex + 1);
+      }
+
+      function prev() {
+        goTo(currentIndex <= 0 ? getMaxIndex() : currentIndex - 1);
+      }
+
+      function startAuto() {
+        autoPlayTimer = setInterval(next, 5000);
+      }
+
+      function resetAuto() {
+        clearInterval(autoPlayTimer);
+        startAuto();
+      }
+
+      document.getElementById('workNext').addEventListener('click', next);
+      document.getElementById('workPrev').addEventListener('click', prev);
+
+      slideshow.addEventListener('mouseenter', () => clearInterval(autoPlayTimer));
+      slideshow.addEventListener('mouseleave', () => startAuto());
+
+      // Touch support
+      let touchX = 0;
+      slideshow.addEventListener('touchstart', e => {
+        touchX = e.changedTouches[0].screenX;
+        clearInterval(autoPlayTimer);
+      }, { passive: true });
+      slideshow.addEventListener('touchend', e => {
+        const diff = touchX - e.changedTouches[0].screenX;
+        if (Math.abs(diff) > 50) diff > 0 ? next() : prev();
+        startAuto();
+      }, { passive: true });
+
+      // Responsive rebuild
+      window.addEventListener('resize', () => {
+        if (currentIndex > getMaxIndex()) currentIndex = getMaxIndex();
+        buildDots();
+        update();
+      });
+
+      buildDots();
+      update();
+      startAuto();
+    })();
+
+    // === EMAILJS INIT ===
+    const EMAILJS_PUBLIC_KEY = 'EOYpjerA28mLfPMVX';
+    const EMAILJS_SERVICE_ID = 'service_portofolio22';
+    const EMAILJS_TEMPLATE_ID = 'template_2q4l7ff';
+
+    emailjs.init(EMAILJS_PUBLIC_KEY);
+
+    // === CONTACT FORM ===
+    const contactForm = document.getElementById('contactForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('btnText');
+    const btnIcon = document.getElementById('btnIcon');
+    const formStatus = document.getElementById('formStatus');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      // Loading state
+      submitBtn.disabled = true;
+      btnText.textContent = 'Mengirim...';
+      btnIcon.textContent = 'hourglass_empty';
+      formStatus.classList.add('hidden');
+
+      emailjs.sendForm(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, contactForm)
+        .then(() => {
+          // Success
+          btnText.textContent = 'Terkirim!';
+          btnIcon.textContent = 'check_circle';
+          formStatus.textContent = '✓ Pesan berhasil dikirim! Terima kasih.';
+          formStatus.className = 'text-sm mt-3 text-emerald-600';
+          formStatus.classList.remove('hidden');
+          contactForm.reset();
+
+          setTimeout(() => {
+            btnText.textContent = 'Kirim Pesan';
+            btnIcon.textContent = 'send';
+            submitBtn.disabled = false;
+          }, 3000);
+        })
+        .catch((error) => {
+          // Error
+          btnText.textContent = 'Gagal Kirim';
+          btnIcon.textContent = 'error';
+          formStatus.textContent = '✗ Gagal mengirim pesan. Coba lagi nanti.';
+          formStatus.className = 'text-sm mt-3 text-red-500';
+          formStatus.classList.remove('hidden');
+          console.error('EmailJS Error:', error);
+
+          setTimeout(() => {
+            btnText.textContent = 'Kirim Pesan';
+            btnIcon.textContent = 'send';
+            submitBtn.disabled = false;
+          }, 3000);
+        });
+    });
+  </script>
+
+</body>
+</html>

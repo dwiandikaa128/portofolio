@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="id" class="">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Detail — I KADEK DWI ANDIKA</title>
+  <meta name="description" content="Detail project oleh I KADEK DWI ANDIKA — Studi kasus dan dokumentasi project." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            manrope: ['Manrope', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Google Fonts: Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Material Symbols Outlined -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Manrope', sans-serif; color: #18181b; background: #ffffff; }
+
+    /* Navbar */
+    .navbar-shadow { box-shadow: 0 1px 12px rgba(0,0,0,0.06); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .mobile-menu.open { max-height: 300px; }
+
+    /* Project Slideshow - matching home page style */
+    .work-slideshow {
+      position: relative;
+      overflow: hidden;
+    }
+    .work-slide-track {
+      display: flex;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .work-slide-item {
+      min-width: 100%;
+      flex-shrink: 0;
+      padding: 0 4px;
+    }
+    .work-slide-item > div {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    @media (min-width: 768px) {
+      .work-slide-item {
+        padding: 0 16px;
+      }
+    }
+    .work-nav-btn {
+      position: absolute;
+      top: 40%;
+      transform: translateY(-50%);
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(8px);
+      border-radius: 50%;
+      border: 1px solid #e4e4e7;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+    .work-nav-btn:hover {
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+    .work-nav-btn.prev { left: 8px; }
+    .work-nav-btn.next { right: 8px; }
+    .work-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #d4d4d8;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .work-dot.active {
+      background: #18181b;
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Impact counter animation */
+    .impact-number {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="font-manrope antialiased">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-zinc-100 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="index.html" class="text-base font-bold tracking-[0.2em] text-zinc-900 uppercase">I KADEK DWI ANDIKA</a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="index.html#work" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300">Work</a>
+          <a href="index.html#about" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300">About</a>
+          <a href="index.html#skills" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300">Skills</a>
+          <a href="index.html#contact" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300">Contact</a>
+        </div>
+        <button id="hamburger" class="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5" aria-label="Menu">
+          <span class="block w-6 h-[1.5px] bg-zinc-900 transition-all duration-300 origin-center" id="bar1"></span>
+          <span class="block w-6 h-[1.5px] bg-zinc-900 transition-all duration-300" id="bar2"></span>
+          <span class="block w-4 h-[1.5px] bg-zinc-900 transition-all duration-300 origin-center ml-auto" id="bar3"></span>
+        </button>
+      </div>
+      <div id="mobileMenu" class="mobile-menu md:hidden">
+        <div class="py-4 flex flex-col gap-4 border-t border-zinc-100">
+          <a href="index.html#work" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300">Work</a>
+          <a href="index.html#about" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300">About</a>
+          <a href="index.html#skills" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300">Skills</a>
+          <a href="index.html#contact" class="text-base text-zinc-500 hover:text-zinc-900 transition-colors duration-300">Contact</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ PROJECT HEADER ============ -->
+  <section class="pt-32 pb-12 lg:pt-40 lg:pb-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <a href="index.html#work" class="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-900 transition-colors duration-300 mb-8">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+        Kembali ke Portfolio
+      </a>
+      <h1 id="projectTitle" class="text-[2.5rem] sm:text-[3.5rem] lg:text-[4.5rem] font-bold leading-[1.05] tracking-[-0.04em] text-zinc-900 mb-6">
+        E-Commerce Platform Redesign
+      </h1>
+      <p id="projectDesc" class="text-lg sm:text-xl text-zinc-500 max-w-3xl leading-relaxed">
+        Merancang ulang platform e-commerce untuk meningkatkan pengalaman pengguna, konversi penjualan, dan kecepatan website secara keseluruhan.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ METADATA BAR ============ -->
+  <section class="border-t border-b border-zinc-200 py-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400 mb-1">Role</p>
+          <p id="metaRole" class="text-sm font-semibold text-zinc-900">UI/UX Designer & Frontend Dev</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400 mb-1">Duration</p>
+          <p id="metaDuration" class="text-sm font-semibold text-zinc-900">3 Bulan</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400 mb-1">Tools</p>
+          <p id="metaTools" class="text-sm font-semibold text-zinc-900">Figma · React · Tailwind</p>
+        </div>
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400 mb-1">Client</p>
+          <p id="metaClient" class="text-sm font-semibold text-zinc-900">PT. Digital Nusantara</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HERO IMAGE ============ -->
+  <section class="py-12 lg:py-16">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 reveal">
+      <div id="heroImageWrapper" class="overflow-hidden rounded-xl border border-zinc-200">
+          <img
+            id="heroImage"
+            src="https://picsum.photos/seed/project-hero-wide/1400/600"
+            alt="Project Hero Image"
+            class="w-full h-auto block"
+          />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT PROJECT ============ -->
+  <section class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 reveal">
+        <div class="lg:col-span-4">
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-400 mb-3">01</p>
+          <h2 id="section1Title" class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">About Project</h2>
+        </div>
+        <div class="lg:col-span-8">
+          <div id="section1Content" class="space-y-5 text-zinc-500 leading-relaxed text-base sm:text-lg">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TECH STACK ============ -->
+  <section id="techStackSection" class="py-16 lg:py-24 bg-zinc-50 border-y border-zinc-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="reveal">
+        <div class="mb-10">
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-400 mb-3">02</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">Tech Stack</h2>
+        </div>
+        <div id="techStackGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="featuresSection" class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="reveal">
+        <div class="mb-10">
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-400 mb-3">03</p>
+          <h2 id="featuresTitle" class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">Fitur Utama</h2>
+        </div>
+        <div id="featuresGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROLES ============ -->
+  <section id="rolesSection" class="py-16 lg:py-24 bg-zinc-50 border-y border-zinc-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="reveal">
+        <div class="mb-10">
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-400 mb-3">04</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">Sistem Multi-Role</h2>
+        </div>
+        <div id="rolesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOCUMENTATION SLIDESHOW ============ -->
+  <section class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-end justify-between mb-12 reveal">
+        <div>
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-400 mb-4">05</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">Documentation</h2>
+        </div>
+        <div class="flex items-center gap-1 text-sm text-zinc-400">
+          <span id="slideCounter" class="font-semibold text-zinc-900">01</span>
+          <span>/</span>
+          <span id="slideTotal">16</span>
+        </div>
+      </div>
+
+      <div class="work-slideshow reveal" id="slideshow">
+        <div class="work-slide-track" id="slideTrack">
+          <!-- slides generated by JS -->
+        </div>
+
+        <!-- Nav Buttons -->
+        <button class="work-nav-btn prev" id="slidePrev" aria-label="Previous">
+          <span class="material-symbols-outlined text-zinc-700">chevron_left</span>
+        </button>
+        <button class="work-nav-btn next" id="slideNext" aria-label="Next">
+          <span class="material-symbols-outlined text-zinc-700">chevron_right</span>
+        </button>
+      </div>
+
+      <!-- Dots -->
+      <div class="flex items-center justify-center gap-2 mt-8 reveal" id="slideDots"></div>
+    </div>
+  </section>
+
+  <!-- ============ IMPACT / RESULTS ============ -->
+  <section class="py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-8 sm:p-12 lg:p-16 reveal">
+        <div class="text-center mb-12">
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-400 mb-3">06</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">Impact & Results</h2>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-12">
+          <div class="text-center">
+            <p class="text-4xl sm:text-5xl lg:text-6xl font-bold text-zinc-900 impact-number mb-2" data-target="-35" data-suffix="%">-35%</p>
+            <p class="text-sm text-zinc-500">Bounce Rate Reduction</p>
+          </div>
+          <div class="text-center border-y sm:border-y-0 sm:border-x border-zinc-200 py-8 sm:py-0">
+            <p class="text-4xl sm:text-5xl lg:text-6xl font-bold text-zinc-900 impact-number mb-2" data-target="+18" data-suffix="%">+18%</p>
+            <p class="text-sm text-zinc-500">Conversion Rate Increase</p>
+          </div>
+          <div class="text-center">
+            <p class="text-4xl sm:text-5xl lg:text-6xl font-bold text-zinc-900 impact-number mb-2" data-target="-40" data-suffix="%">-40%</p>
+            <p class="text-sm text-zinc-500">Page Load Time Faster</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NEXT PROJECT ============ -->
+  <section class="py-16 lg:py-24 border-t border-zinc-100">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center reveal">
+      <p class="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-400 mb-4">Next Project</p>
+      <a href="project-detail.html?id=2" id="nextProjectLink" class="inline-block group">
+        <h3 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-900 group-hover:text-zinc-500 transition-colors duration-300">
+          <span id="nextProjectTitle">NAMA PROJECT 2</span>
+          <span class="material-symbols-outlined text-3xl align-middle ml-2 group-hover:translate-x-2 transition-transform duration-300">arrow_forward</span>
+        </h3>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="border-t border-zinc-100 py-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <a href="index.html" class="text-xs font-bold tracking-[0.2em] text-zinc-900 uppercase">I KADEK DWI ANDIKA</a>
+        <p class="text-xs text-zinc-400 tracking-wide">&copy; 2026 All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="https://github.com" target="_blank" rel="noopener" class="text-xs font-medium tracking-[0.1em] uppercase text-zinc-400 hover:text-zinc-900 transition-colors duration-300">GitHub</a>
+          <a href="https://linkedin.com" target="_blank" rel="noopener" class="text-xs font-medium tracking-[0.1em] uppercase text-zinc-400 hover:text-zinc-900 transition-colors duration-300">LinkedIn</a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="text-xs font-medium tracking-[0.1em] uppercase text-zinc-400 hover:text-zinc-900 transition-colors duration-300">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    // === PROJECT DATA ===
+    const projects = {
+      1: {
+        title: 'Perpustakaan Digital',
+        subtitle: 'SMK Negeri 1 Mas Ubud',
+        desc: 'Sistem manajemen perpustakaan sekolah berbasis web yang dibangun menggunakan framework Laravel 12. Aplikasi ini dirancang untuk mendigitalisasi seluruh proses pengelolaan perpustakaan — mulai dari peminjaman buku, pengembalian, pencatatan denda, hingga pelaporan — dengan antarmuka modern dan fitur notifikasi real-time via Telegram Bot.',
+        role: 'Full-Stack Developer',
+        duration: '3 Bulan',
+        tools: 'Laravel 12 · Tailwind CSS 4 · MySQL · Vite 7',
+        client: 'School Project',
+        heroImg: 'assets/project_1/dashboard_siswa.png',
+        section1: {
+          title: 'About Project',
+          paragraphs: [
+            'Sistem manajemen perpustakaan sekolah berbasis web yang dibangun menggunakan framework Laravel 12. Aplikasi ini dirancang untuk mendigitalisasi seluruh proses pengelolaan perpustakaan — mulai dari peminjaman buku, pengembalian, pencatatan denda, hingga pelaporan — dengan antarmuka modern dan fitur notifikasi real-time via Telegram Bot.',
+            'Aplikasi menggunakan arsitektur MVC (Model-View-Controller) dengan Role-Based Access Control untuk memisahkan hak akses Admin (Pustakawan) dan Siswa. Desain UI menggunakan dark mode modern dengan glassmorphism effect, responsive design, dan animasi scroll reveal.'
+          ]
+        },
+        techStack: [
+          { category: 'Backend Framework', tech: 'Laravel 12 (PHP 8.2+)' },
+          { category: 'Frontend', tech: 'Blade Template, Tailwind CSS 4, Vite 7' },
+          { category: 'Database', tech: 'MySQL' },
+          { category: 'PDF Export', tech: 'Laravel DomPDF' },
+          { category: 'Excel Export', tech: 'PhpSpreadsheet' },
+          { category: 'Notifikasi', tech: 'Telegram Bot API' },
+          { category: 'Asset Bundler', tech: 'Vite + Laravel Vite Plugin' },
+          { category: 'Font & Icons', tech: 'Poppins, Inter, Font Awesome 6' },
+          { category: 'Arsitektur', tech: 'MVC, Role-Based Access Control' },
+        ],
+        roles: [
+          {
+            icon: 'admin_panel_settings',
+            title: 'Admin (Pustakawan)',
+            items: [
+              'Mengelola seluruh data perpustakaan',
+              'Menyetujui/menolak permintaan peminjaman',
+              'Mengelola pengembalian buku dan inspeksi kerusakan',
+              'Mengelola denda dan konfirmasi pembayaran',
+              'Mengekspor laporan PDF & Excel',
+              'Mengirim notifikasi keterlambatan via Telegram',
+              'Melihat activity log dan riwayat kunjungan',
+            ]
+          },
+          {
+            icon: 'school',
+            title: 'Siswa',
+            items: [
+              'Melihat katalog buku dan melakukan pencarian',
+              'Mengajukan peminjaman buku secara online',
+              'Melihat riwayat peminjaman dan status buku',
+              'Mengajukan perpanjangan waktu peminjaman',
+              'Melaporkan buku hilang',
+              'Mengelola profil pribadi',
+            ]
+          }
+        ],
+        features: [
+          {
+            icon: 'menu_book',
+            title: 'Manajemen Buku',
+            desc: 'CRUD lengkap, kategorisasi dinamis, upload cover, deteksi duplikat kode buku, dan Soft Delete dengan Trash.'
+          },
+          {
+            icon: 'assignment',
+            title: 'Manajemen Peminjaman',
+            desc: 'Alur peminjaman lengkap: Pengajuan → Persetujuan → Dipinjam → Dikembalikan. Dengan perpanjangan waktu, pelaporan hilang, dan filter berdasarkan status/kelas/jurusan.'
+          },
+          {
+            icon: 'search',
+            title: 'Pencarian Cerdas',
+            desc: 'Pencarian fleksibel berdasarkan nama siswa, judul buku, dan tanggal dengan format Indonesia/Inggris (contoh: "maret", "march", "05/03/2026").'
+          },
+          {
+            icon: 'payments',
+            title: 'Manajemen Denda',
+            desc: 'Perhitungan denda otomatis, denda kerusakan dengan upload bukti, konfirmasi pembayaran, dan pengiriman kuitansi via Telegram.'
+          },
+          {
+            icon: 'analytics',
+            title: 'Dashboard Analitik',
+            desc: 'Grafik tren peminjaman (Line Chart), buku per kategori (Doughnut Chart), pemasukan denda (Bar Chart), buku populer, dan statistik kunjungan.'
+          },
+          {
+            icon: 'smart_toy',
+            title: 'Integrasi Telegram Bot',
+            desc: 'Notifikasi otomatis persetujuan/penolakan peminjaman, pengingat keterlambatan, notifikasi denda, dan pengiriman kuitansi PDF.'
+          },
+          {
+            icon: 'description',
+            title: 'Export Laporan',
+            desc: 'Export laporan peminjaman dan denda ke PDF (landscape A4) dan Excel (.xlsx) dengan filter data sebelum export.'
+          },
+          {
+            icon: 'shield',
+            title: 'Keamanan & Administrasi',
+            desc: 'Autentikasi terpisah admin/siswa, middleware role-based, reset password, activity log, dan Soft Delete dengan Trash.'
+          },
+        ],
+        slides: [
+          { img: 'assets/project_1/PERPUSTAKAANDIGITAL.png', caption: 'Landing Page — Perpustakaan Digital' },
+          { img: 'assets/project_1/login.png', caption: 'Halaman Login' },
+          { img: 'assets/project_1/dashboard_siswa.png', caption: 'Dashboard Siswa' },
+          { img: 'assets/project_1/dashboard_admin.png', caption: 'Dashboard Admin' },
+          { img: 'assets/project_1/daftarbuku_user.png', caption: 'Daftar Buku — Tampilan Siswa' },
+          { img: 'assets/project_1/data_buku.png', caption: 'Data Buku — Panel Admin' },
+          { img: 'assets/project_1/kategori.png', caption: 'Manajemen Kategori' },
+          { img: 'assets/project_1/data_siswa.png', caption: 'Data Siswa' },
+          { img: 'assets/project_1/kelas.png', caption: 'Data Kelas' },
+          { img: 'assets/project_1/peminjaman.png', caption: 'Manajemen Peminjaman' },
+          { img: 'assets/project_1/denda.png', caption: 'Manajemen Denda' },
+          { img: 'assets/project_1/riwayat_user.png', caption: 'Riwayat Peminjaman — Siswa' },
+          { img: 'assets/project_1/profil_user.png', caption: 'Profil Siswa' },
+          { img: 'assets/project_1/buku_tamu.png', caption: 'Buku Tamu / Kunjungan' },
+          { img: 'assets/project_1/log_aktivitas.png', caption: 'Log Aktivitas' },
+          { img: 'assets/project_1/data_hapus.png', caption: 'Trash — Data yang Dihapus' },
+        ],
+        impact: [
+          { value: '200+', label: 'Siswa Aktif' },
+          { value: '50+', label: 'Koleksi Buku' },
+          { value: '100%', label: 'Digital Workflow' },
+        ],
+        nextId: 2,
+        nextTitle: 'Buku Tamu Digital',
+      },
+      2: {
+        title: 'Buku Tamu Digital',
+        subtitle: 'BDI Denpasar',
+        desc: 'Aplikasi web berbasis Laravel 12 yang dirancang untuk mendigitalisasi proses pencatatan tamu/pengunjung di lingkungan kantor atau instansi. Menggantikan sistem buku tamu konvensional menjadi sistem digital yang efisien, terorganisir, dan terintegrasi dengan notifikasi real-time melalui Telegram Bot.',
+        role: 'Full-Stack Developer',
+        duration: '3 Bulan',
+        tools: 'Laravel 12 · Tailwind CSS 3 · MySQL · Alpine.js',
+        client: 'BDI Denpasar',
+        heroImg: 'assets/project_2/home_form.png',
+        section1: {
+          title: 'Tentang Project',
+          paragraphs: [
+            'Buku Tamu Digital adalah aplikasi web berbasis Laravel 12 yang dirancang untuk mendigitalisasi proses pencatatan tamu/pengunjung di lingkungan kantor atau instansi. Aplikasi ini menggantikan sistem buku tamu konvensional (manual/kertas) menjadi sistem digital yang lebih efisien, terorganisir, dan terintegrasi dengan notifikasi real-time melalui Telegram Bot.',
+            'Aplikasi ini dikembangkan khusus untuk kebutuhan pencatatan pengunjung di BDI Denpasar, di mana setiap tamu yang datang dapat mengisi formulir digital, dan pegawai yang dituju akan langsung mendapatkan notifikasi otomatis melalui Telegram.'
+          ]
+        },
+        techStack: [
+          { category: 'Backend', tech: 'Laravel 12 (PHP 8.2+)' },
+          { category: 'Autentikasi', tech: 'Laravel Breeze' },
+          { category: 'Database', tech: 'MySQL' },
+          { category: 'Frontend', tech: 'Blade Template, Tailwind CSS 3' },
+          { category: 'Interaktivitas', tech: 'Alpine.js 3' },
+          { category: 'Notifikasi', tech: 'Telegram Bot SDK' },
+          { category: 'PDF Export', tech: 'Laravel DomPDF' },
+          { category: 'Build Tool', tech: 'Vite 7' },
+          { category: 'Arsitektur', tech: 'MVC (Model-View-Controller)' },
+        ],
+        features: [
+          {
+            icon: 'edit_note',
+            title: 'Formulir Buku Tamu Digital',
+            desc: 'Pengunjung mengisi data kunjungan secara mandiri: tanggal, nama, telepon, instansi, keperluan, dan pegawai yang dituju melalui form digital.'
+          },
+          {
+            icon: 'smart_toy',
+            title: 'Integrasi Telegram Bot',
+            desc: 'Notifikasi otomatis ke pegawai yang dituju saat tamu mengisi formulir. Format pesan Markdown yang rapi dengan error handling.'
+          },
+          {
+            icon: 'dashboard',
+            title: 'Dashboard Admin',
+            desc: 'Statistik pengunjung bulanan & tahunan, tabel data kunjungan dengan pagination dan kontrol jumlah data per halaman (10, 25, 35, 50).'
+          },
+          {
+            icon: 'group',
+            title: 'Manajemen Pegawai',
+            desc: 'CRUD lengkap data pegawai (nama, jabatan, Telegram Chat ID) dengan validasi unik Chat ID untuk mencegah duplikasi.'
+          },
+          {
+            icon: 'description',
+            title: 'Export Laporan PDF',
+            desc: 'Export data buku tamu ke PDF landscape A4 menggunakan DomPDF. Nama file otomatis dengan timestamp.'
+          },
+          {
+            icon: 'lock',
+            title: 'Sistem Autentikasi',
+            desc: 'Login admin dengan Laravel Breeze, session management yang aman, dan route protection menggunakan middleware auth.'
+          },
+        ],
+        slides: [
+          { img: 'assets/project_2/home_form.png', caption: 'Halaman Utama — Form Buku Tamu' },
+          { img: 'assets/project_2/login.png', caption: 'Halaman Login' },
+          { img: 'assets/project_2/dashboard.png', caption: 'Dashboard Admin' },
+          { img: 'assets/project_2/kelola_pegawai.png', caption: 'Kelola Data Pegawai' },
+          { img: 'assets/project_2/data_pengguna.png', caption: 'Data Pengguna' },
+          { img: 'assets/project_2/laporan_pdf.png', caption: 'Export Laporan PDF' },
+        ],
+        impact: [
+          { value: '100%', label: 'Digital Workflow' },
+          { value: 'Real-time', label: 'Telegram Notification' },
+          { value: 'PDF', label: 'Export Laporan' },
+        ],
+        nextId: 3,
+        nextTitle: 'Kasir Warung App',
+      },
+      3: {
+        title: 'Kasir Warung App',
+        subtitle: 'Precision Merchant Terminal',
+        desc: 'Kasir Warung App (Precision Merchant Terminal) adalah aplikasi Point of Sale (POS) berbasis web yang dirancang khusus untuk membantu pengelolaan usaha warung dan toko kecil secara digital. Menyediakan sistem kasir lengkap mulai dari transaksi penjualan, manajemen stok barang, pencatatan hutang pelanggan, hingga pembuatan laporan keuangan dalam format PDF dan Excel. Aplikasi ini juga mendukung cetak struk langsung ke printer thermal melalui koneksi Bluetooth menggunakan Web Bluetooth API.',
+        role: 'Full Stack Developer',
+        duration: '3 Bulan',
+        tools: 'Laravel 13 · Tailwind CSS 4 · MySQL · Vite 8 · Web Bluetooth API',
+        client: 'Personal Project',
+        heroImg: 'assets/project_3/dashboard.png',
+        section1: {
+          title: 'Tentang Project',
+          paragraphs: [
+            'Kasir Warung App (Precision Merchant Terminal) adalah aplikasi Point of Sale (POS) berbasis web yang dirancang khusus untuk membantu pengelolaan usaha warung dan toko kecil secara digital. Aplikasi ini menyediakan sistem kasir yang lengkap mulai dari proses transaksi penjualan, manajemen stok barang, pencatatan hutang pelanggan, hingga pembuatan laporan keuangan yang dapat diekspor dalam format PDF dan Excel. Aplikasi ini juga mendukung cetak struk langsung ke printer thermal melalui koneksi Bluetooth menggunakan Web Bluetooth API.',
+            'Aplikasi ini dibangun menggunakan pola arsitektur MVC (Model-View-Controller) bawaan Laravel dengan integrasi Web Bluetooth API di sisi client. Backend terdiri dari 8 Model, 11 Controller, 11 View Directory, 2 Export Class, 10 Database Migration, dan 5 Database Seeder. Di sisi frontend, terdapat modul JavaScript custom BluetoothPrinter Class untuk koneksi printer thermal, AJAX Cart System untuk keranjang real-time, dan ESC/POS Receipt Generator untuk konversi data transaksi menjadi perintah cetak thermal.'
+          ]
+        },
+        techStack: [
+          { category: 'Framework', tech: 'Laravel 13' },
+          { category: 'Bahasa', tech: 'PHP 8.3' },
+          { category: 'Frontend', tech: 'Blade Template + Tailwind CSS 4' },
+          { category: 'Build Tool', tech: 'Vite 8' },
+          { category: 'Database', tech: 'MySQL / SQLite' },
+          { category: 'PDF Generator', tech: 'Barryvdh Laravel DomPDF' },
+          { category: 'Excel Export', tech: 'Maatwebsite Excel (PhpSpreadsheet)' },
+          { category: 'HTTP Client', tech: 'Axios' },
+          { category: 'Authentication', tech: 'Laravel Built-in Auth' },
+          { category: 'Printer API', tech: 'Web Bluetooth API (ESC/POS)' },
+        ],
+        features: [
+          {
+            icon: 'point_of_sale',
+            title: 'Sistem Kasir (POS)',
+            desc: 'Antarmuka kasir intuitif dan responsif. Pencarian produk, keranjang berbasis session dengan manajemen kuantitas real-time via AJAX (tanpa reload), validasi stok otomatis, metode pembayaran Tunai & Hutang, dan generate kode transaksi unik otomatis (TRX-YYYYMMDD-XXX).'
+          },
+          {
+            icon: 'print',
+            title: 'Cetak Struk via Bluetooth',
+            desc: 'Integrasi Web Bluetooth API untuk koneksi langsung ke printer thermal Bluetooth (58mm/80mm). Auto-connect & auto-reconnect via localStorage, auto-print setelah checkout, indikator status real-time di navbar, ESC/POS command generation, dan pengiriman data dalam chunks 100 bytes.'
+          },
+          {
+            icon: 'receipt_long',
+            title: 'Struk & Dokumen',
+            desc: 'Struk transaksi digital setelah checkout, cetak langsung ke printer Bluetooth, atau export ke PDF. Mendukung ukuran 58mm dan 80mm. Struk hutang khusus menampilkan riwayat pembayaran cicilan dan status lunas/belum lunas.'
+          },
+          {
+            icon: 'inventory_2',
+            title: 'Manajemen Barang & Kategori',
+            desc: 'CRUD lengkap produk (kode barang, nama, harga beli/jual, stok, satuan, gambar). Generate kode barang otomatis (BRG-XXXXXX), upload gambar dengan preview, manajemen kategori dan satuan barang, pencarian dan filter berdasarkan kategori.'
+          },
+          {
+            icon: 'credit_card',
+            title: 'Manajemen Hutang Pelanggan',
+            desc: 'Pencatatan transaksi hutang dengan data pelanggan. Dashboard piutang, pembayaran bertahap (cicilan) dengan histori lengkap, tracking status otomatis (belum lunas/lunas), cetak struk hutang via Bluetooth, filter dan pencarian.'
+          },
+          {
+            icon: 'analytics',
+            title: 'Laporan Penjualan',
+            desc: 'Laporan keuangan Harian, Mingguan, Bulanan. Statistik pendapatan, grafik chart harian, Top 5 produk terlaris, riwayat transaksi. Export ke PDF (landscape A4) dan Excel (.xlsx) dengan styling profesional (header berwarna, border, format angka).'
+          },
+          {
+            icon: 'person_search',
+            title: 'Aktivitas Admin',
+            desc: 'Monitoring aktivitas kasir/admin berdasarkan rentang tanggal. Ringkasan per admin: jumlah transaksi, total penjualan, total tunai & hutang. Breakdown harian, statistik hari ini, filter per admin, dan export ke Excel.'
+          },
+          {
+            icon: 'settings',
+            title: 'Pengaturan Toko',
+            desc: 'Kustomisasi informasi toko: nama, alamat, nomor telepon. Pengaturan ukuran struk (58mm/80mm). Data tersimpan dinamis menggunakan key-value store.'
+          },
+          {
+            icon: 'lock',
+            title: 'Autentikasi',
+            desc: 'Sistem login dan registrasi pengguna. Proteksi seluruh halaman dengan middleware autentikasi. Informasi kasir yang sedang login ditampilkan di sidebar.'
+          },
+        ],
+        roles: [
+          {
+            icon: 'code',
+            title: 'Full Stack Developer',
+            items: [
+              'Perancangan skema database relasional untuk produk, transaksi, hutang, pembayaran, dan pengaturan toko',
+              'Backend development — seluruh logika bisnis menggunakan Laravel (controllers, models, validasi, session management, database transaction)',
+              'Frontend development — antarmuka pengguna modern dan responsif menggunakan Blade template dan Tailwind CSS',
+              'Integrasi Web Bluetooth API — koneksi printer thermal Bluetooth langsung dari browser, termasuk auto-connect, auto-reconnect, ESC/POS command generation, dan device management via localStorage',
+              'Implementasi export laporan ke PDF (DomPDF) dan Excel (PhpSpreadsheet) dengan format styling profesional',
+              'Membangun alur checkout yang aman dengan database transaction, validasi stok, dan auto-generate kode transaksi',
+              'Mengembangkan sistem pencatatan dan pelunasan hutang pelanggan secara bertahap dengan cetak struk via Bluetooth',
+              'AJAX-based UI — keranjang belanja real-time tanpa reload halaman untuk pengalaman kasir yang cepat dan responsif',
+            ]
+          }
+        ],
+        slides: [
+          { img: 'assets/project_3/dashboard.png', caption: 'Dashboard — Katalog Produk' },
+          { img: 'assets/project_3/penjualan.png', caption: 'Laporan Penjualan' },
+          { img: 'assets/project_3/daftar_barang.png', caption: 'Daftar Barang — Manajemen Produk' },
+          { img: 'assets/project_3/daftar_hutang.png', caption: 'Daftar Hutang — Manajemen Piutang' },
+          { img: 'assets/project_3/aktivitas_admin.png', caption: 'Aktivitas Admin — Monitoring Kasir' },
+          { img: 'assets/project_3/pengaturan.png', caption: 'Pengaturan Toko' },
+        ],
+        impact: [
+          { value: '9+', label: 'Fitur Utama' },
+          { value: '100%', label: 'Digital POS' },
+          { value: 'Bluetooth', label: 'Thermal Print' },
+        ],
+        nextId: 4,
+        nextTitle: 'Photography Portfolio Showcase',
+      },
+      4: {
+        title: 'Photography Portfolio Showcase',
+        desc: 'Eksplorasi visual melalui fotografi sebagai media untuk menangkap momen, suasana, dan cerita dari berbagai perspektif. Proyek ini menampilkan hasil karya personal yang berfokus pada komposisi, pencahayaan, dan storytelling visual.',
+        role: 'Photographer (Amateur / Independent)',
+        duration: 'Ongoing',
+        tools: 'Camera · Snapseed',
+        client: 'Personal Project',
+        heroImg: 'assets/project_4/pantulan_matahari.jpg',
+        aspectRatio: '3/4',
+        heroGallery: [
+          'assets/project_4/danau_buyan.jpg',
+          'assets/project_4/forest.jpg',
+        ],
+        section1: {
+          title: 'About Project',
+          paragraphs: [
+            'Proyek ini merupakan kumpulan hasil fotografi yang saya kerjakan secara mandiri sebagai bagian dari proses belajar dan eksplorasi di bidang visual. Fokus utama terletak pada pemahaman komposisi, pencahayaan alami, serta kemampuan menangkap momen secara spontan.',
+            'Melalui proyek ini, saya juga mengembangkan kemampuan dalam proses editing dasar untuk meningkatkan kualitas visual tanpa menghilangkan karakter asli dari foto.'
+          ]
+        },
+        slides: [
+          { img: 'assets/project_4/pantulan_matahari.jpg', caption: 'Pantulan Matahari — Golden Hour' },
+          { img: 'assets/project_4/danau_buyan.jpg', caption: 'Danau Buyan — Landscape' },
+          { img: 'assets/project_4/forest.jpg', caption: 'Forest — Nature Exploration' },
+          { img: 'assets/project_4/matahari.jpg', caption: 'Matahari — Sunset Vibes' },
+          { img: 'assets/project_4/api_unggun.jpg', caption: 'Api Unggun — Campfire Night' },
+          { img: 'assets/project_4/bunga.jpg', caption: 'Bunga — Macro Photography' },
+          { img: 'assets/project_4/batur_temple.jpg', caption: 'Batur Temple — Cultural Heritage' },
+          { img: 'assets/project_4/pura_batur.jpg', caption: 'Pura Batur — Temple View' },
+          { img: 'assets/project_4/sanur_malam_hari.jpg', caption: 'Sanur Malam Hari — Night Photography' },
+        ],
+        impact: [
+          { value: '+50%', label: 'Improvement in Composition Skills' },
+          { value: '+40%', label: 'Editing Workflow Efficiency' },
+          { value: '<3 min', label: 'Average Editing Time per Photo' },
+        ],
+        nextId: 5,
+        nextTitle: 'Junior Barista',
+      },
+      5: {
+        title: 'Junior Barista',
+        desc: 'Pengalaman saya sebagai Junior Barista berawal dari ketertarikan pribadi saat sering menghabiskan waktu di coffee shop. Dari sekadar menikmati suasana dan cita rasa kopi, tumbuh rasa ingin tahu yang lebih dalam tentang bagaimana kopi dibuat dan disajikan. Saat ini, saya sedang menjalani training sebagai Junior Barista di Simalu Coffee Guwang.',
+        role: 'Junior Barista',
+        duration: 'Ongoing',
+        tools: 'Espresso Machine · Grinder · Manual Brew Kit',
+        client: 'Personal Experience',
+        heroImg: 'assets/project_5/coffe_latte.jpg',
+        aspectRatio: '3/4',
+        heroGallery: [
+          'assets/project_5/espresso.jpg',
+          'assets/project_5/manual_brew.jpg',
+        ],
+        section1: {
+          title: 'About Experience',
+          paragraphs: [
+            'Sebagai seorang Junior Barista, saya sedang mendalami dasar-dasar perkopian, mulai dari pengenalan jenis biji kopi seperti Arabica dan Robusta, proses pengolahan, hingga teknik ekstraksi untuk menghasilkan rasa yang seimbang.',
+            'Melalui training di Simalu Coffee Guwang, saya juga mendapatkan pengalaman praktik langsung dalam lingkungan kerja coffee shop. Hal ini membantu saya memahami alur kerja barista, menjaga konsistensi rasa, serta meningkatkan kecepatan dan ketepatan dalam menyajikan pesanan.',
+            'Selain kemampuan teknis, saya juga belajar pentingnya komunikasi dan pelayanan terhadap pelanggan, serta bagaimana bekerja secara efektif dalam tim.',
+            'Perjalanan ini bukan hanya tentang membuat kopi, tetapi juga tentang menikmati proses belajar, meningkatkan ketelitian, serta membangun konsistensi dalam setiap sajian.'
+          ]
+        },
+        featuresTitle: 'Keahlian yang Dipelajari',
+        features: [
+          {
+            icon: 'coffee',
+            title: 'Espresso Based Drinks',
+            desc: 'Mampu membuat berbagai minuman berbasis espresso seperti Americano, Cappuccino, Latte, dan Mocha dengan konsistensi rasa yang baik.'
+          },
+          {
+            icon: 'local_cafe',
+            title: 'Manual Brewing',
+            desc: 'Memahami teknik manual brew menggunakan V60, French Press, dan Aeropress dengan kontrol grind size, water temperature, dan brewing time.'
+          },
+          {
+            icon: 'palette',
+            title: 'Latte Art (Basic)',
+            desc: 'Menguasai dasar-dasar latte art seperti Heart, Rosetta, dan Tulip melalui teknik steaming dan pouring susu yang tepat.'
+          },
+          {
+            icon: 'groups',
+            title: 'Customer Service',
+            desc: 'Memberikan pelayanan ramah dan responsif kepada pelanggan, mampu menjelaskan menu, memberikan rekomendasi, dan menangani pesanan dengan cepat.'
+          },
+          {
+            icon: 'cleaning_services',
+            title: 'Kebersihan & Perawatan',
+            desc: 'Menjaga kebersihan area bar, merawat mesin espresso, melakukan backflush rutin, dan memastikan standar hygiene terjaga.'
+          },
+          {
+            icon: 'inventory',
+            title: 'Stock Management',
+            desc: 'Membantu pengelolaan stok bahan baku kopi, susu, sirup, dan supplies lainnya. Memastikan ketersediaan bahan sebelum jam operasional.'
+          },
+        ],
+        slides: [
+          { img: 'assets/project_5/coffe_latte.jpg', caption: 'Coffee Latte — Signature Drink' },
+          { img: 'assets/project_5/espresso.jpg', caption: 'Espresso Extraction' },
+          { img: 'assets/project_5/manual_brew.jpg', caption: 'Manual Brewing' },
+          { img: 'assets/project_5/steam_milk.jpg', caption: 'Steam Milk — Frothing Technique' },
+          { img: 'assets/project_5/temping.jpg', caption: 'Tamping — Preparation' },
+          { img: 'assets/project_5/bar.jpg', caption: 'Behind the Bar' },
+          { img: 'assets/project_5/simalu_coffe.jpg', caption: 'Simalu Coffee Guwang' },
+        ],
+        impact: [
+          { value: '50+', label: 'Cups Served Daily' },
+          { value: '3+', label: 'Brewing Methods Learned' },
+          { value: '1+', label: 'Workplace Experience' },
+        ],
+        nextId: 1,
+        nextTitle: 'Perpustakaan Digital',
+      },
+    };
+
+    // === LOAD PROJECT DATA BASED ON URL ===
+    function getProjectId() {
+      const params = new URLSearchParams(window.location.search);
+      return parseInt(params.get('id')) || 1;
+    }
+
+    function loadProjectData() {
+      const id = getProjectId();
+      const project = projects[id];
+      if (!project) return;
+
+      document.getElementById('projectTitle').textContent = project.title;
+      document.getElementById('projectDesc').textContent = project.desc;
+      document.getElementById('metaRole').textContent = project.role;
+      document.getElementById('metaDuration').textContent = project.duration;
+      document.getElementById('metaTools').textContent = project.tools;
+      document.getElementById('metaClient').textContent = project.client;
+      document.getElementById('heroImage').src = project.heroImg;
+      document.title = `${project.title} — I KADEK DWI ANDIKA`;
+
+      // Apply gallery layout for photography projects (e.g. project 4)
+      const heroWrapper = document.getElementById('heroImageWrapper');
+      const heroImg = document.getElementById('heroImage');
+      if (project.aspectRatio && project.heroGallery) {
+        // Build 3-column gallery: left side photo | main center photo | right side photo
+        heroWrapper.className = 'grid grid-cols-3 gap-6 items-stretch';
+        heroWrapper.innerHTML = `
+          <div class="overflow-hidden rounded-xl border border-zinc-200" style="aspect-ratio: ${project.aspectRatio}">
+            <img src="${project.heroGallery[0]}" alt="Gallery Left" class="w-full h-full object-cover" />
+          </div>
+          <div class="overflow-hidden rounded-xl border border-zinc-200" style="aspect-ratio: ${project.aspectRatio}">
+            <img src="${project.heroImg}" alt="${project.title}" class="w-full h-full object-cover" />
+          </div>
+          <div class="overflow-hidden rounded-xl border border-zinc-200" style="aspect-ratio: ${project.aspectRatio}">
+            <img src="${project.heroGallery[1]}" alt="Gallery Right" class="w-full h-full object-cover" />
+          </div>
+        `;
+      } else if (project.aspectRatio) {
+        heroWrapper.classList.add('max-w-sm', 'mx-auto');
+        heroWrapper.style.aspectRatio = project.aspectRatio;
+        heroImg.classList.remove('h-auto');
+        heroImg.classList.add('h-full', 'object-cover');
+      }
+
+      // === Section 1: About Project ===
+      const s1Title = document.getElementById('section1Title');
+      const s1Content = document.getElementById('section1Content');
+      if (project.section1) {
+        s1Title.textContent = project.section1.title;
+        s1Content.innerHTML = project.section1.paragraphs.map(p => `<p>${p}</p>`).join('');
+      } else {
+        // Fallback for projects without section1 data
+        s1Title.textContent = 'About Project';
+        s1Content.innerHTML = `<p>${project.desc}</p>`;
+      }
+
+      // === Tech Stack Section ===
+      const techSection = document.getElementById('techStackSection');
+      const techGrid = document.getElementById('techStackGrid');
+      if (project.techStack) {
+        techSection.style.display = '';
+        techGrid.innerHTML = project.techStack.map(item => `
+          <div class="bg-white border border-zinc-200 rounded-xl p-5 hover:border-zinc-400 transition-colors duration-300">
+            <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400 mb-1.5">${item.category}</p>
+            <p class="text-sm font-semibold text-zinc-900">${item.tech}</p>
+          </div>
+        `).join('');
+      } else {
+        techSection.style.display = 'none';
+      }
+
+      // === Features Section ===
+      const featSection = document.getElementById('featuresSection');
+      const featGrid = document.getElementById('featuresGrid');
+      if (project.features) {
+        featSection.style.display = '';
+        document.getElementById('featuresTitle').textContent = project.featuresTitle || 'Fitur Utama';
+        featGrid.innerHTML = project.features.map(f => `
+          <div class="bg-zinc-50 border border-zinc-200 rounded-xl p-6 hover:border-zinc-400 hover:shadow-sm transition-all duration-300">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="material-symbols-outlined text-zinc-900 text-2xl">${f.icon}</span>
+              <h3 class="text-base font-bold text-zinc-900">${f.title}</h3>
+            </div>
+            <p class="text-sm text-zinc-500 leading-relaxed">${f.desc}</p>
+          </div>
+        `).join('');
+      } else {
+        featSection.style.display = 'none';
+      }
+
+      // === Roles Section ===
+      const rolesSection = document.getElementById('rolesSection');
+      const rolesGrid = document.getElementById('rolesGrid');
+      if (project.roles) {
+        rolesSection.style.display = '';
+        rolesGrid.innerHTML = project.roles.map(role => `
+          <div class="bg-white border border-zinc-200 rounded-xl p-6">
+            <div class="flex items-center gap-3 mb-5">
+              <span class="material-symbols-outlined text-zinc-900 text-2xl">${role.icon}</span>
+              <h3 class="text-lg font-bold text-zinc-900">${role.title}</h3>
+            </div>
+            <ul class="space-y-3">
+              ${role.items.map(item => `
+                <li class="flex items-start gap-2.5 text-sm text-zinc-600">
+                  <span class="material-symbols-outlined text-zinc-400 text-[16px] mt-0.5 flex-shrink-0">check</span>
+                  <span>${item}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `).join('');
+      } else {
+        rolesSection.style.display = 'none';
+      }
+
+      // Load slides
+      const slideTrack = document.getElementById('slideTrack');
+      slideTrack.innerHTML = '';
+      project.slides.forEach(slide => {
+        const div = document.createElement('div');
+        div.className = 'work-slide-item';
+        if (project.aspectRatio) {
+          div.innerHTML = `
+            <div class="block">
+              <div class="overflow-hidden rounded-xl border border-zinc-200 mb-4 max-w-lg mx-auto" style="aspect-ratio: ${project.aspectRatio}">
+                  <img src="${slide.img}" alt="${slide.caption}" class="w-full h-full object-cover block" loading="lazy" />
+              </div>
+              <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400 text-center">${slide.caption}</p>
+            </div>
+          `;
+        } else {
+          div.innerHTML = `
+            <div class="block">
+              <div class="overflow-hidden rounded-xl border border-zinc-200 mb-4">
+                  <img src="${slide.img}" alt="${slide.caption}" class="w-full h-auto block" loading="lazy" />
+              </div>
+              <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400">${slide.caption}</p>
+            </div>
+          `;
+        }
+        slideTrack.appendChild(div);
+      });
+      document.getElementById('slideTotal').textContent = String(project.slides.length).padStart(2, '0');
+
+      // Build dots
+      const dotsContainer = document.getElementById('slideDots');
+      dotsContainer.innerHTML = '';
+      project.slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = `work-dot ${i === 0 ? 'active' : ''}`;
+        dot.setAttribute('aria-label', `Slide ${i + 1}`);
+        dot.addEventListener('click', () => goToSlide(i));
+        dotsContainer.appendChild(dot);
+      });
+
+      // Impact
+      const impactContainer = document.querySelector('.grid.grid-cols-1.sm\\:grid-cols-3');
+      if (impactContainer && project.impact) {
+        const items = impactContainer.children;
+        project.impact.forEach((item, i) => {
+          if (items[i]) {
+            const pValue = items[i].querySelector('.impact-number');
+            const pLabel = items[i].querySelector('.text-sm');
+            if (pValue) pValue.textContent = item.value;
+            if (pLabel) pLabel.textContent = item.label;
+          }
+        });
+      }
+
+      // Next project
+      document.getElementById('nextProjectLink').href = `project-detail.html?id=${project.nextId}`;
+      document.getElementById('nextProjectTitle').textContent = project.nextTitle;
+
+      // Reset slideshow
+      currentSlide = 0;
+      updateSlideshow();
+
+      // Re-observe reveals for new content
+      document.querySelectorAll('.reveal:not(.visible)').forEach(el => revealObserver.observe(el));
+    }
+
+    // === SLIDESHOW ===
+    let currentSlide = 0;
+    let autoPlayInterval;
+    let totalSlides = 5;
+
+    function updateSlideshow() {
+      const id = getProjectId();
+      const project = projects[id];
+      if (!project) return;
+
+      totalSlides = project.slides.length;
+      const track = document.getElementById('slideTrack');
+      track.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+      // Update counter
+      document.getElementById('slideCounter').textContent = String(currentSlide + 1).padStart(2, '0');
+
+      // Update dots
+      const dots = document.querySelectorAll('.work-dot');
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    function goToSlide(index) {
+      currentSlide = index;
+      updateSlideshow();
+      resetAutoPlay();
+    }
+
+    function nextSlide() {
+      currentSlide = (currentSlide + 1) % totalSlides;
+      updateSlideshow();
+    }
+
+    function prevSlide() {
+      currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+      updateSlideshow();
+    }
+
+    function startAutoPlay() {
+      autoPlayInterval = setInterval(nextSlide, 4000);
+    }
+
+    function resetAutoPlay() {
+      clearInterval(autoPlayInterval);
+      startAutoPlay();
+    }
+
+    document.getElementById('slideNext').addEventListener('click', () => {
+      nextSlide();
+      resetAutoPlay();
+    });
+
+    document.getElementById('slidePrev').addEventListener('click', () => {
+      prevSlide();
+      resetAutoPlay();
+    });
+
+    // Pause on hover
+    const slideshow = document.getElementById('slideshow');
+    slideshow.addEventListener('mouseenter', () => clearInterval(autoPlayInterval));
+    slideshow.addEventListener('mouseleave', () => startAutoPlay());
+
+    // Touch support
+    let touchStartX = 0;
+    let touchEndX = 0;
+    slideshow.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      clearInterval(autoPlayInterval);
+    }, { passive: true });
+    slideshow.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      const diff = touchStartX - touchEndX;
+      if (Math.abs(diff) > 50) {
+        if (diff > 0) nextSlide();
+        else prevSlide();
+      }
+      startAutoPlay();
+    }, { passive: true });
+
+    // === HAMBURGER MENU ===
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    let menuOpen = false;
+
+    hamburger.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open');
+      if (menuOpen) {
+        bar1.style.transform = 'rotate(45deg) translate(3px, 3px)';
+        bar2.style.opacity = '0';
+        bar3.style.transform = 'rotate(-45deg) translate(3px, -3px)';
+        bar3.style.width = '1.5rem';
+      } else {
+        bar1.style.transform = 'none';
+        bar2.style.opacity = '1';
+        bar3.style.transform = 'none';
+        bar3.style.width = '1rem';
+      }
+    });
+
+    // === NAVBAR SHADOW ON SCROLL ===
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('navbar-shadow');
+      } else {
+        navbar.classList.remove('navbar-shadow');
+      }
+    });
+
+    // === SCROLL REVEAL ===
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // === INIT ===
+    loadProjectData();
+    startAutoPlay();
+  </script>
+
+</body>
+</html>
