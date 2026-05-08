@@ -49,35 +49,82 @@
     .work-slideshow {
       position: relative;
       overflow: hidden;
+      -webkit-overflow-scrolling: touch;
     }
     .work-slide-track {
       display: flex;
+      align-items: flex-start;
       transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
     }
     .work-slide-item {
+      flex: 0 0 100%;
+      max-width: 100%;
       min-width: 100%;
-      flex-shrink: 0;
-      padding: 0 4px;
+      padding: 0 8px;
     }
     .work-slide-item > div {
       max-width: 900px;
       margin: 0 auto;
     }
-    @media (min-width: 768px) {
+    .detail-slide-media {
+      aspect-ratio: 16/10;
+      background: #f4f4f5;
+    }
+    .detail-slide-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+    .detail-slide-media.is-portrait {
+      aspect-ratio: 3/4;
+      max-width: 520px;
+      background: #ffffff;
+    }
+    .detail-slide-media.is-portrait img {
+      object-fit: cover;
+      object-position: center;
+    }
+    .detail-slide-caption {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    @media (max-width: 639px) {
+      .work-slide-item {
+        padding: 0 2px;
+      }
+      .work-slide-item > div {
+        max-width: 100%;
+      }
+      .detail-slide-media {
+        border-radius: 0.875rem;
+      }
+      .detail-slide-media.is-portrait {
+        width: min(76vw, 300px);
+        max-width: 100%;
+      }
+      .detail-slide-caption {
+        padding: 0 4px;
+        line-height: 1.45;
+        text-align: center;
+      }
+    }
+    @media (min-width: 640px) {
       .work-slide-item {
         padding: 0 16px;
       }
     }
     .work-nav-btn {
       position: absolute;
-      top: 40%;
+      top: 42%;
       transform: translateY(-50%);
       width: 48px;
       height: 48px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255,255,255,0.9);
+      background: rgba(255,255,255,0.92);
       backdrop-filter: blur(8px);
       border-radius: 50%;
       border: 1px solid #e4e4e7;
@@ -89,8 +136,26 @@
       background: #ffffff;
       box-shadow: 0 4px 20px rgba(0,0,0,0.1);
     }
-    .work-nav-btn.prev { left: 8px; }
-    .work-nav-btn.next { right: 8px; }
+    .work-nav-btn.prev { left: 12px; }
+    .work-nav-btn.next { right: 12px; }
+    .work-slideshow.is-portrait-slideshow .work-nav-btn {
+      top: 50%;
+    }
+    @media (max-width: 639px) {
+      .work-nav-btn {
+        width: 34px;
+        height: 34px;
+        top: clamp(108px, 31vw, 138px);
+      }
+      .work-nav-btn .material-symbols-outlined {
+        font-size: 20px;
+      }
+      .work-nav-btn.prev { left: 4px; }
+      .work-nav-btn.next { right: 4px; }
+      .work-slideshow.is-portrait-slideshow .work-nav-btn {
+        top: clamp(165px, 50vw, 205px);
+      }
+    }
     .work-dot {
       width: 8px;
       height: 8px;
@@ -265,11 +330,11 @@
   </section>
 
   <!-- ============ DOCUMENTATION SLIDESHOW ============ -->
-  <section class="py-16 lg:py-24">
-    <div class="max-w-7xl mx-auto px-6 lg:px-8">
-      <div class="flex items-end justify-between mb-12 reveal">
+  <section class="py-12 sm:py-16 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-end justify-between mb-8 sm:mb-12 reveal">
         <div>
-          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-400 mb-4">05</p>
+          <p class="text-xs font-semibold tracking-[0.2em] uppercase text-zinc-400 mb-3 sm:mb-4">05</p>
           <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900">Documentation</h2>
         </div>
         <div class="flex items-center gap-1 text-sm text-zinc-400">
@@ -294,7 +359,7 @@
       </div>
 
       <!-- Dots -->
-      <div class="flex items-center justify-center gap-2 mt-8 reveal" id="slideDots"></div>
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-5 sm:mt-8 reveal" id="slideDots"></div>
     </div>
   </section>
 
@@ -890,6 +955,8 @@
 
       // Load slides
       const slideTrack = document.getElementById('slideTrack');
+      const slideshow = document.getElementById('slideshow');
+      slideshow.classList.toggle('is-portrait-slideshow', Boolean(project.aspectRatio));
       slideTrack.innerHTML = '';
       project.slides.forEach(slide => {
         const div = document.createElement('div');
@@ -897,19 +964,19 @@
         if (project.aspectRatio) {
           div.innerHTML = `
             <div class="block">
-              <div class="overflow-hidden rounded-xl border border-zinc-200 mb-4 max-w-lg mx-auto" style="aspect-ratio: ${project.aspectRatio}">
-                  <img src="${slide.img}" alt="${slide.caption}" class="w-full h-full object-cover block" loading="lazy" />
+              <div class="detail-slide-media is-portrait overflow-hidden rounded-xl border border-zinc-200 mb-4 mx-auto" style="aspect-ratio: ${project.aspectRatio}">
+                  <img src="${slide.img}" alt="${slide.caption}" loading="lazy" />
               </div>
-              <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400 text-center">${slide.caption}</p>
+              <p class="detail-slide-caption text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400">${slide.caption}</p>
             </div>
           `;
         } else {
           div.innerHTML = `
             <div class="block">
-              <div class="overflow-hidden rounded-xl border border-zinc-200 mb-4">
-                  <img src="${slide.img}" alt="${slide.caption}" class="w-full h-auto block" loading="lazy" />
+              <div class="detail-slide-media overflow-hidden rounded-xl border border-zinc-200 mb-4">
+                  <img src="${slide.img}" alt="${slide.caption}" loading="lazy" />
               </div>
-              <p class="text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400">${slide.caption}</p>
+              <p class="detail-slide-caption text-[11px] font-semibold tracking-[0.15em] uppercase text-zinc-400">${slide.caption}</p>
             </div>
           `;
         }
